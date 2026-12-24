@@ -1,0 +1,15 @@
+node_modules/
+dist/
+.ua/
+.my-ua/
+*.log
+.DS_Store
+
+.understand-anything/
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.tgz
+*.tsbuildinfo

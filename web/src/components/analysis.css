@@ -1,0 +1,224 @@
+.ua-usage,
+.ua-analysis button,
+.ua-analysis header,
+.ua-analysis nav,
+.ua-analysis footer,
+.ua-analysis strong,
+.ua-analysis h2,
+.ua-analysis h3,
+.ua-analysis label,
+.ua-analysis li {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+.ua-usage {
+  font-size: 11px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  color: var(--ice);
+  padding: 0.4rem;
+  cursor: pointer;
+}
+.ua-analysis {
+  width: min(560px, 94vw);
+  max-height: 90dvh;
+  margin: auto;
+  border: 1px solid var(--rim);
+  border-radius: 20px;
+  padding: clamp(16px, 3vw, 26px);
+  background:
+    radial-gradient(
+      105% 65% at 5% -20%,
+      color-mix(in srgb, var(--glow) 18%, transparent),
+      transparent
+    ),
+    var(--jb-bg-canvas, #08080a);
+  color: var(--jb-text-primary);
+  box-shadow: var(--float);
+  font-size: 13px;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+.ua-analysis::backdrop {
+  background: rgb(0 0 0/0.7);
+  backdrop-filter: blur(4px);
+}
+.ua-analysis header,
+.ua-analysis footer,
+.ua-analysis label,
+.ua-analysis li {
+  justify-content: space-between;
+}
+.ua-analysis h2 {
+  font-size: 17px;
+  font-weight: 600;
+}
+.ua-analysis h2 svg,
+.ua-analysis h3,
+.ua-analysis button:hover,
+.ua-usage:hover {
+  color: var(--ice);
+}
+.ua-analysis p,
+.ua-analysis li,
+.ua-analysis summary,
+.ua-analysis label,
+.ua-analysis small,
+.ua-analysis footer span {
+  color: var(--soft);
+  line-height: 1.7;
+}
+.ua-analysis p {
+  margin-top: 0.9rem;
+  white-space: pre-wrap;
+}
+.ua-analysis p[role="alert"] {
+  color: var(--branch-4);
+}
+.ua-analysis button,
+.ua-analysis select,
+.ua-analysis summary {
+  cursor: pointer;
+}
+.ua-analysis button:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+.ua-analysis :focus-visible {
+  outline: 2px solid var(--ice);
+  outline-offset: 2px;
+}
+.ua-analysis nav {
+  gap: 1.4rem;
+  border-bottom: 1px solid var(--rim);
+  margin: 1rem 0;
+}
+.ua-analysis nav button {
+  padding: 0.5rem 0;
+  border-bottom: 2px solid transparent;
+}
+.ua-analysis nav button[aria-pressed="true"] {
+  color: var(--ice);
+  border-color: currentColor;
+}
+.ua-reload,
+.ua-analysis strong svg:last-child:not(:first-child),
+.ua-analysis article button small {
+  margin-left: auto;
+}
+.ua-metrics,
+.ua-modes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
+  margin: 1rem 0;
+}
+.ua-modes button {
+  display: block;
+  text-align: left;
+  border: 1px solid var(--rim);
+  border-radius: 11px;
+  padding: 0.8rem;
+}
+.ua-modes strong {
+  margin-bottom: 4px;
+}
+.ua-modes button[aria-pressed="true"] {
+  border-color: var(--glow);
+  background: color-mix(in srgb, var(--glow) 10%, transparent);
+  color: var(--glow);
+}
+.ua-analysis input,
+.ua-analysis select {
+  width: 72%;
+  border: 1px solid var(--rim);
+  border-radius: 8px;
+  padding: 8px;
+  color: var(--jb-text-primary);
+  background: var(--jb-bg-panel);
+}
+.ua-metrics {
+  border: 1px solid var(--rim);
+  padding: 12px;
+  border-radius: 10px;
+}
+.ua-metrics span {
+  padding-left: 0.3rem;
+  font-size: 11px;
+  color: var(--soft);
+}
+.ua-metrics b {
+  display: block;
+  font-size: 16px;
+  font-variant-numeric: tabular-nums;
+  color: var(--ice);
+  margin-bottom: 3px;
+}
+.ua-analysis ul {
+  max-height: 170px;
+  overflow: auto;
+  padding: 0.5rem 0;
+}
+.ua-analysis li small {
+  white-space: nowrap;
+  color: var(--glow);
+}
+.ua-analysis article,
+.ua-analysis footer {
+  border-top: 1px solid var(--rim);
+  padding-top: 16px;
+  margin-top: 16px;
+}
+.ua-analysis article button {
+  width: 100%;
+  margin-top: 8px;
+  text-align: left;
+}
+.ua-analysis .ua-primary,
+.ua-analysis .ua-primary:hover {
+  background: var(--ice);
+  color: var(--jb-bg-canvas);
+  border-radius: 9px;
+  padding: 0.5rem 0.9rem;
+  font-weight: 600;
+}
+.ua-table {
+  overflow: auto;
+  margin-top: 1rem;
+}
+.ua-analysis table {
+  width: 100%;
+  font-size: 12px;
+}
+.ua-analysis td,
+.ua-analysis th {
+  border-bottom: 1px solid var(--rim);
+  padding: 7px;
+  text-align: right;
+  white-space: nowrap;
+}
+.ua-analysis :is(th, td):first-child {
+  text-align: left;
+}
+@media (max-width: 640px) {
+  .ua-modes button {
+    padding: 0.5rem;
+  }
+  .ua-usage span,
+  .ua-modes small {
+    display: none;
+  }
+  .ua-analysis strong {
+    margin: 0;
+    gap: 4px;
+  }
+  .ua-analysis footer span {
+    max-width: 55%;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ua-analysis .animate-spin {
+    animation: none;
+  }
+}

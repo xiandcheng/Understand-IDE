@@ -1,0 +1,13 @@
+{
+  "name": "my-understand-anything",
+  "displayName": "Understand-IDE",
+  "version": "1.0.0",
+  "description": "Explore local code through project, folder and file maps. Analyze selected code on demand and review isolated Agent changes.",
+  "suggestedPrompts": [
+    "Launch Understand-IDE for the current workspace with /understand-ide",
+    "Open the file mind map in Understand-IDE"
+  ],
+  "author": {
+    "name": "my-understand-Anything"
+  }
+}
