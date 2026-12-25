@@ -498,8 +498,19 @@ try {
           .first()
           .click();
         await page.locator(".reader textarea").first().fill("阅读验证");
-        await mode.selectOption("edit");
-        const editor = page.locator("main textarea").first();
+        const editor = page.getByLabel("源码编辑器", { exact: true });
+        async function openEditor() {
+          await mode.selectOption("edit");
+          // Draft and source are populated by the editor's effect after mount.
+          await editor.waitFor();
+          await page.waitForFunction(() =>
+            Boolean(
+              document.querySelector('textarea[aria-label="源码编辑器"]')
+                ?.value,
+            ),
+          );
+        }
+        await openEditor();
         assert.match(await editor.inputValue(), /a\+b/);
         await editor.fill("def add(a,b):\n    return a+b+0\n");
         await mode.selectOption("text");
@@ -507,7 +518,7 @@ try {
           await page.locator(".reader textarea").first().inputValue(),
           "阅读验证",
         );
-        await mode.selectOption("edit");
+        await openEditor();
         assert.match(await editor.inputValue(), /a\+b\+0/);
         assert.equal(
           fs.readFileSync(path.join(project, "sample.py"), "utf8"),
