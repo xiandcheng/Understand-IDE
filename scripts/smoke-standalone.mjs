@@ -431,19 +431,45 @@ try {
           400,
         );
         const terminal = page.getByRole("region", { name: "项目终端" });
+        // WebSocket "open" precedes PowerShell startup on fresh Windows runners.
+        let shellOutput = "";
+        page.on("websocket", (socket) => {
+          if (!socket.url().includes("/ws?terminal=")) return;
+          socket.on("framereceived", ({ payload }) => {
+            shellOutput = (shellOutput + payload.toString()).slice(-2048);
+          });
+        });
+        const screenText = () =>
+          shellOutput
+            .replace(/\x1b\][^\x07]*\x07/g, "")
+            .replace(/\x1b\[[0-?]*[ -/]*[@-~]/g, "")
+            .trim();
         await page
           .getByRole("button", { name: "终端", exact: true })
           .first()
           .click();
         await terminal.locator(".xterm-screen").waitFor();
         await terminal.getByText("已连接", { exact: true }).waitFor();
+        if (process.platform === "win32") {
+          for (let poll = 0; poll < 240 && !screenText().endsWith(">"); poll++)
+            await page.waitForTimeout(125);
+          assert.ok(
+            screenText().endsWith(">"),
+            "PowerShell prompt unavailable: " + screenText(),
+          );
+        }
         const marker = path.join(project, "terminal-marker.txt");
         await terminal.locator(".xterm-screen").click();
-        await page.keyboard.type("echo IDE_PTY_READY > terminal-marker.txt");
+        await page.keyboard.type("echo IDE_PTY_READY > terminal-marker.txt", {
+          delay: 15,
+        });
         await page.keyboard.press("Enter");
         for (let poll = 0; poll < 80 && !fs.existsSync(marker); poll++)
           await page.waitForTimeout(125);
-        assert.ok(fs.existsSync(marker), await terminal.innerText());
+        assert.ok(
+          fs.existsSync(marker),
+          "Test command did not create its marker: " + screenText(),
+        );
         assert.match(
           fs.readFileSync(marker).toString().replaceAll("\0", ""),
           /IDE_PTY_READY/,

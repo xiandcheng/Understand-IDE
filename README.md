@@ -2,6 +2,8 @@
 
 在浏览器里打开本地代码库，查看项目、目录和代码块思维图。需要解释时再调用 Agent。修改和测试在独立副本中完成，审阅后合入。
 
+**[下载 Windows x64 免安装版](https://github.com/xiandcheng/Understand-IDE/releases/latest/download/standalone.zip)** · [全部版本与校验文件](https://github.com/xiandcheng/Understand-IDE/releases) · [命令行安装包](https://github.com/xiandcheng/Understand-IDE/releases/download/v1.0.0/understand-ide-1.0.0.tgz)
+
 ## 快速开始
 
 **Windows x64**　完整解压 standalone.zip，双击 **Understand-IDE.exe**，选择工程目录。启动器自带 Node.js，自动寻找可用端口并打开工作台。支持把项目文件夹拖到启动器。不要从压缩包内直接运行。
