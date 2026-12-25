@@ -1,6 +1,5 @@
 packages:
   - "."
-onlyBuiltDependencies:
-  - esbuild
 allowBuilds:
   esbuild: true
+  node-pty: true
